@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Inventory - Gas Station Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <svg class="sidebar-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 2h10v10H3z"/>
+                    <path d="M3 12h10v10H3z"/>
+                    <path d="M13 8h4v14h-4z"/>
+                    <path d="M17 11h2v-1a2 2 0 0 1 2-2v0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h0"/>
+                    <circle cx="8" cy="7" r="2"/>
+                </svg>
+                <h2>Gas Station</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                    <span>Fuel Inventory</span>
+                </a>
+                <a href="sales.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span>Sales & Transactions</span>
+                </a>
+                <a href="employees.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Employees</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Fuel Inventory Management</h1>
+                    <p>Monitor and manage fuel stock levels</p>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn-primary" onclick="openAddStockModal()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Add Stock
+                    </button>
+                </div>
+            </header>
+
+            <!-- Fuel Tanks Overview -->
+            <div class="tanks-grid">
+                <div class="tank-card">
+                    <div class="tank-header">
+                        <div class="tank-title">
+                            <div class="fuel-icon petrol"></div>
+                            <div>
+                                <h3>Petrol (95 Octane)</h3>
+                                <p>Regular Unleaded</p>
+                            </div>
+                        </div>
+                        <div class="tank-actions">
+                            <button class="btn-icon" onclick="editTank('petrol95')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tank-body">
+                        <div class="tank-visual">
+                            <div class="tank-container">
+                                <div class="tank-fill petrol-fill" style="height: 65%">
+                                    <div class="tank-wave"></div>
+                                </div>
+                                <div class="tank-percentage">65%</div>
+                            </div>
+                        </div>
+                        <div class="tank-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Current Stock:</span>
+                                <span class="detail-value">6,500 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Tank Capacity:</span>
+                                <span class="detail-value">10,000 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Price per Liter:</span>
+                                <span class="detail-value">$1.50</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Last Refill:</span>
+                                <span class="detail-value">3 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tank-footer">
+                        <button class="btn-secondary" onclick="recordRefill('petrol95')">Record Refill</button>
+                    </div>
+                </div>
+
+                <div class="tank-card">
+                    <div class="tank-header">
+                        <div class="tank-title">
+                            <div class="fuel-icon diesel"></div>
+                            <div>
+                                <h3>Diesel</h3>
+                                <p>Ultra-Low Sulfur Diesel</p>
+                            </div>
+                        </div>
+                        <div class="tank-actions">
+                            <button class="btn-icon" onclick="editTank('diesel')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tank-body">
+                        <div class="tank-visual">
+                            <div class="tank-container">
+                                <div class="tank-fill diesel-fill" style="height: 21%">
+                                    <div class="tank-wave"></div>
+                                </div>
+                                <div class="tank-percentage">21%</div>
+                                <div class="tank-warning">Low Stock!</div>
+                            </div>
+                        </div>
+                        <div class="tank-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Current Stock:</span>
+                                <span class="detail-value warning">3,200 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Tank Capacity:</span>
+                                <span class="detail-value">15,000 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Price per Liter:</span>
+                                <span class="detail-value">$1.30</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Last Refill:</span>
+                                <span class="detail-value">7 days ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tank-footer">
+                        <button class="btn-primary" onclick="recordRefill('diesel')">Urgent Refill</button>
+                    </div>
+                </div>
+
+                <div class="tank-card">
+                    <div class="tank-header">
+                        <div class="tank-title">
+                            <div class="fuel-icon premium"></div>
+                            <div>
+                                <h3>Premium (98 Octane)</h3>
+                                <p>High Performance Fuel</p>
+                            </div>
+                        </div>
+                        <div class="tank-actions">
+                            <button class="btn-icon" onclick="editTank('premium98')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tank-body">
+                        <div class="tank-visual">
+                            <div class="tank-container">
+                                <div class="tank-fill premium-fill" style="height: 90%">
+                                    <div class="tank-wave"></div>
+                                </div>
+                                <div class="tank-percentage">90%</div>
+                            </div>
+                        </div>
+                        <div class="tank-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Current Stock:</span>
+                                <span class="detail-value">7,200 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Tank Capacity:</span>
+                                <span class="detail-value">8,000 L</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Price per Liter:</span>
+                                <span class="detail-value">$1.65</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Last Refill:</span>
+                                <span class="detail-value">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tank-footer">
+                        <button class="btn-secondary" onclick="recordRefill('premium98')">Record Refill</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refill History -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Recent Refill History</h3>
+                    <button class="btn-small">Export</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Fuel Type</th>
+                                <th>Quantity Added</th>
+                                <th>Supplier</th>
+                                <th>Cost</th>
+                                <th>Invoice No.</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nov 7, 2025 - 08:30 AM</td>
+                                <td><span class="badge badge-premium">Premium 98</span></td>
+                                <td>5,000 L</td>
+                                <td>FuelCorp Ltd.</td>
+                                <td>$7,500.00</td>
+                                <td>INV-2025-1145</td>
+                                <td>
+                                    <button class="btn-icon-small" title="View Details">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Nov 5, 2025 - 10:15 AM</td>
+                                <td><span class="badge badge-petrol">Petrol 95</span></td>
+                                <td>8,000 L</td>
+                                <td>FuelCorp Ltd.</td>
+                                <td>$11,200.00</td>
+                                <td>INV-2025-1132</td>
+                                <td>
+                                    <button class="btn-icon-small" title="View Details">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Nov 1, 2025 - 02:45 PM</td>
+                                <td><span class="badge badge-diesel">Diesel</span></td>
+                                <td>12,000 L</td>
+                                <td>Global Fuel Supply</td>
+                                <td>$14,400.00</td>
+                                <td>INV-2025-1098</td>
+                                <td>
+                                    <button class="btn-icon-small" title="View Details">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Stock Modal -->
+    <div id="addStockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Record Fuel Refill</h2>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            <form id="addStockForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fuelType">Fuel Type</label>
+                        <select id="fuelType" required>
+                            <option value="">Select fuel type</option>
+                            <option value="petrol95">Petrol (95 Octane)</option>
+                            <option value="diesel">Diesel</option>
+                            <option value="premium98">Premium (98 Octane)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity (Liters)</label>
+                        <input type="number" id="quantity" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="supplier">Supplier</label>
+                        <input type="text" id="supplier" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cost">Total Cost ($)</label>
+                        <input type="number" id="cost" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceNo">Invoice Number</label>
+                        <input type="text" id="invoiceNo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="refillDate">Refill Date & Time</label>
+                        <input type="datetime-local" id="refillDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Record Refill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/inventory.js"></script>
+</body>
+</html>
