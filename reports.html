@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Gas Station Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <svg class="sidebar-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 2h10v10H3z"/>
+                    <path d="M3 12h10v10H3z"/>
+                    <path d="M13 8h4v14h-4z"/>
+                    <path d="M17 11h2v-1a2 2 0 0 1 2-2v0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h0"/>
+                    <circle cx="8" cy="7" r="2"/>
+                </svg>
+                <h2>Gas Station</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="inventory.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                    <span>Fuel Inventory</span>
+                </a>
+                <a href="sales.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span>Sales & Transactions</span>
+                </a>
+                <a href="employees.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Employees</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Reports</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Reports & Analytics</h1>
+                    <p>View comprehensive business insights</p>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn-secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export All Reports
+                    </button>
+                </div>
+            </header>
+
+            <!-- Date Range Filter -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label>Report Period:</label>
+                    <select class="filter-select">
+                        <option value="today">Today</option>
+                        <option value="week" selected>This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="date" id="reportDateFrom" class="filter-input">
+                    <span>to</span>
+                    <input type="date" id="reportDateTo" class="filter-input">
+                </div>
+                <button class="btn-primary">Generate Report</button>
+            </div>
+
+            <!-- Revenue Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Revenue Overview - This Week</h3>
+                    <button class="btn-small">Export</button>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <svg viewBox="0 0 800 300" class="revenue-chart">
+                            <!-- Simple Bar Chart Representation -->
+                            <text x="40" y="280" font-size="12" fill="#64748b">Mon</text>
+                            <text x="140" y="280" font-size="12" fill="#64748b">Tue</text>
+                            <text x="240" y="280" font-size="12" fill="#64748b">Wed</text>
+                            <text x="340" y="280" font-size="12" fill="#64748b">Thu</text>
+                            <text x="440" y="280" font-size="12" fill="#64748b">Fri</text>
+                            <text x="540" y="280" font-size="12" fill="#64748b">Sat</text>
+                            <text x="640" y="280" font-size="12" fill="#64748b">Sun</text>
+
+                            <!-- Bars -->
+                            <rect x="30" y="100" width="60" height="150" fill="#4F46E5" opacity="0.8"/>
+                            <text x="60" y="90" font-size="14" fill="#4F46E5" text-anchor="middle">$10.2k</text>
+
+                            <rect x="130" y="80" width="60" height="170" fill="#4F46E5" opacity="0.8"/>
+                            <text x="160" y="70" font-size="14" fill="#4F46E5" text-anchor="middle">$11.5k</text>
+
+                            <rect x="230" y="50" width="60" height="200" fill="#4F46E5" opacity="0.8"/>
+                            <text x="260" y="40" font-size="14" fill="#4F46E5" text-anchor="middle">$13.8k</text>
+
+                            <rect x="330" y="70" width="60" height="180" fill="#4F46E5" opacity="0.8"/>
+                            <text x="360" y="60" font-size="14" fill="#4F46E5" text-anchor="middle">$12.1k</text>
+
+                            <rect x="430" y="30" width="60" height="220" fill="#10B981" opacity="0.8"/>
+                            <text x="460" y="20" font-size="14" fill="#10B981" text-anchor="middle">$15.3k</text>
+
+                            <rect x="530" y="20" width="60" height="230" fill="#10B981" opacity="0.8"/>
+                            <text x="560" y="10" font-size="14" fill="#10B981" text-anchor="middle">$16.2k</text>
+
+                            <rect x="630" y="60" width="60" height="190" fill="#4F46E5" opacity="0.8"/>
+                            <text x="660" y="50" font-size="14" fill="#4F46E5" text-anchor="middle">$13.1k</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="chart-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Total Revenue:</span>
+                        <span class="summary-value">$92,200</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Average Daily:</span>
+                        <span class="summary-value">$13,171</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Growth:</span>
+                        <span class="summary-value positive">+14.2%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales by Fuel Type -->
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Sales by Fuel Type</h3>
+                    </div>
+                    <div class="fuel-sales-breakdown">
+                        <div class="fuel-sale-item">
+                            <div class="fuel-sale-header">
+                                <div class="fuel-type-label">
+                                    <div class="fuel-icon petrol"></div>
+                                    <span>Petrol 95</span>
+                                </div>
+                                <span class="fuel-sale-amount">$45,200</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 49%"></div>
+                            </div>
+                            <div class="fuel-sale-details">
+                                <span>15,680 L sold</span>
+                                <span>49% of total</span>
+                            </div>
+                        </div>
+
+                        <div class="fuel-sale-item">
+                            <div class="fuel-sale-header">
+                                <div class="fuel-type-label">
+                                    <div class="fuel-icon diesel"></div>
+                                    <span>Diesel</span>
+                                </div>
+                                <span class="fuel-sale-amount">$28,600</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 31%"></div>
+                            </div>
+                            <div class="fuel-sale-details">
+                                <span>22,000 L sold</span>
+                                <span>31% of total</span>
+                            </div>
+                        </div>
+
+                        <div class="fuel-sale-item">
+                            <div class="fuel-sale-header">
+                                <div class="fuel-type-label">
+                                    <div class="fuel-icon premium"></div>
+                                    <span>Premium 98</span>
+                                </div>
+                                <span class="fuel-sale-amount">$18,400</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                            <div class="fuel-sale-details">
+                                <span>11,150 L sold</span>
+                                <span>20% of total</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Performing Days -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Top Performing Days</h3>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table compact">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Revenue</th>
+                                    <th>Transactions</th>
+                                    <th>Avg. Sale</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nov 6, 2025 (Sat)</td>
+                                    <td>$16,200</td>
+                                    <td>198</td>
+                                    <td>$81.82</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 5, 2025 (Fri)</td>
+                                    <td>$15,300</td>
+                                    <td>185</td>
+                                    <td>$82.70</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 3, 2025 (Wed)</td>
+                                    <td>$13,800</td>
+                                    <td>172</td>
+                                    <td>$80.23</td>
+                                </tr>
+                                <tr>
+                                    <td>Nov 7, 2025 (Sun)</td>
+                                    <td>$13,100</td>
+                                    <td>165</td>
+                                    <td>$79.39</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods Breakdown -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Payment Methods Analysis</h3>
+                </div>
+                <div class="payment-methods-grid">
+                    <div class="payment-method-card">
+                        <div class="payment-icon cash-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"/>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h4>Cash</h4>
+                        <div class="payment-amount">$53,476</div>
+                        <div class="payment-percentage">58%</div>
+                        <div class="payment-transactions">892 transactions</div>
+                    </div>
+
+                    <div class="payment-method-card">
+                        <div class="payment-icon card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                <line x1="1" y1="10" x2="23" y2="10"/>
+                            </svg>
+                        </div>
+                        <h4>Credit/Debit Card</h4>
+                        <div class="payment-amount">$35,724</div>
+                        <div class="payment-percentage">39%</div>
+                        <div class="payment-transactions">512 transactions</div>
+                    </div>
+
+                    <div class="payment-method-card">
+                        <div class="payment-icon mobile-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                            </svg>
+                        </div>
+                        <h4>Mobile Payment</h4>
+                        <div class="payment-amount">$3,000</div>
+                        <div class="payment-percentage">3%</div>
+                        <div class="payment-transactions">45 transactions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Performance -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Employee Performance (This Week)</h3>
+                    <button class="btn-small">View Details</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Role</th>
+                                <th>Total Sales</th>
+                                <th>Transactions</th>
+                                <th>Avg. Transaction</th>
+                                <th>Hours Worked</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <img src="https://ui-avatars.com/api/?name=Jane+Smith&background=EC4899&color=fff&size=32" alt="Jane Smith">
+                                        <span>Jane Smith</span>
+                                    </div>
+                                </td>
+                                <td>Senior Cashier</td>
+                                <td>$28,450</td>
+                                <td>342</td>
+                                <td>$83.19</td>
+                                <td>40h</td>
+                                <td><span class="badge badge-success">Excellent</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=4F46E5&color=fff&size=32" alt="John Doe">
+                                        <span>John Doe</span>
+                                    </div>
+                                </td>
+                                <td>Manager</td>
+                                <td>$25,200</td>
+                                <td>298</td>
+                                <td>$84.56</td>
+                                <td>45h</td>
+                                <td><span class="badge badge-success">Excellent</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <img src="https://ui-avatars.com/api/?name=Mike+Johnson&background=10B981&color=fff&size=32" alt="Mike Johnson">
+                                        <span>Mike Johnson</span>
+                                    </div>
+                                </td>
+                                <td>Cashier</td>
+                                <td>$22,800</td>
+                                <td>285</td>
+                                <td>$80.00</td>
+                                <td>40h</td>
+                                <td><span class="badge badge-success">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+Williams&background=F59E0B&color=fff&size=32" alt="Sarah Williams">
+                                        <span>Sarah Williams</span>
+                                    </div>
+                                </td>
+                                <td>Cashier</td>
+                                <td>$15,750</td>
+                                <td>210</td>
+                                <td>$75.00</td>
+                                <td>38h</td>
+                                <td><span class="badge badge-warning">Average</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/reports.js"></script>
+</body>
+</html>
